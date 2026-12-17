@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YANGIYILOLAMI</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#071827;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:16px;
+}
+header{
+ background:linear-gradient(135deg,#0e6956,#123d65);
+ padding:22px;
+ border-radius:20px;
+ margin-bottom:18px;
+}
+h1{font-size:23px}
+.subtitle{color:#c9e6df;margin-top:7px}
+.balance{
+ background:#142d40;
+ padding:18px;
+ border-radius:17px;
+ margin-bottom:18px;
+}
+.balance strong{font-size:27px;color:#ffd66b}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.item{
+ background:#142d40;
+ border:1px solid #25475d;
+ padding:19px 10px;
+ border-radius:17px;
+ text-align:center;
+ cursor:pointer;
+}
+.item .emoji{font-size:30px}
+.item p{margin-top:9px;font-weight:bold}
+.section{
+ background:#142d40;
+ padding:17px;
+ border-radius:17px;
+ margin-top:18px;
+}
+button{
+ background:#d6a943;
+ border:0;
+ border-radius:12px;
+ padding:12px;
+ font-weight:bold;
+ color:#152333;
+ cursor:pointer;
+}
+input{
+ width:100%;
+ padding:13px;
+ border-radius:10px;
+ border:1px solid #496477;
+ background:#071827;
+ color:white;
+ margin:12px 0;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎄 YANGIYILOLAMI</h1>
+<p class="subtitle">Yangi yil olamiga xush kelibsiz!</p>
+</header>
+
+<div class="balance">
+<p>💰 Sizning balansingiz</p>
+<strong id="balance">0</strong>
+</div>
+
+<div class="grid">
+<div class="item" onclick="show('profile')">
+<div class="emoji">👤</div><p>Profil</p>
+</div>
+<div class="item" onclick="show('shop')">
+<div class="emoji">🛍️</div><p>Do‘kon</p>
+</div>
+<div class="item" onclick="show('frames')">
+<div class="emoji">🖼️</div><p>Ramkalar</p>
+</div>
+<div class="item" onclick="show('wheel')">
+<div class="emoji">🎰</div><p>Baraban</p>
+</div>
+<div class="item" onclick="show('questions')">
+<div class="emoji">❓</div><p>Savollar</p>
+</div>
+<div class="item" onclick="show('promo')">
+<div class="emoji">🎟️</div><p>Promo-kod</p>
+</div>
+</div>
+
+<div id="profile" class="section hidden">
+<h2>👤 Profil</h2>
+<p id="username">Foydalanuvchi</p>
+<p id="userid">ID: aniqlanmagan</p>
+</div>
+
+<div id="shop" class="section hidden">
+<h2>🛍️ Do‘kon</h2>
+<p>Yangi mahsulotlar tez orada!</p>
+</div>
+
+<div id="frames" class="section hidden">
+<h2>🖼️ Ramkalar</h2>
+<p>Oddiy ramka</p>
+<p>Premium ramka</p>
+</div>
+
+<div id="wheel" class="section hidden">
+<h2>🎰 Baraban</h2>
+<p>Omad barabani tez orada!</p>
+</div>
+
+<div id="questions" class="section hidden">
+<h2>❓ Savollar</h2>
+<p>Savollar tez orada!</p>
+</div>
+
+<div id="promo" class="section hidden">
+<h2>🎟️ Promo-kod</h2>
+<input id="promocode" placeholder="Promo-kodni kiriting">
+<button onclick="applyPromo()">Tekshirish</button>
+<p id="promoresult"></p>
+</div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+const user=tg?.initDataUnsafe?.user;
+if(user){
+ document.getElementById('username').textContent=
+ user.first_name || 'Foydalanuvchi';
+ document.getElementById('userid').textContent=
+ 'ID: '+user.id;
+}
+
+function show(id){
+ document.querySelectorAll('.section')
+ .forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function applyPromo(){
+ document.getElementById('promoresult').textContent=
+ 'Promo-kod server orqali tekshirilishi kerak.';
+}
+</script>
+
+</body>
+</html>
